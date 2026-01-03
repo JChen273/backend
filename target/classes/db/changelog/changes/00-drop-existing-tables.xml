@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.20.xsd">
+
+    <!-- 清理已存在的表（如果存在） -->
+    <changeSet id="0-drop-existing-tables" author="developer" context="dev">
+        <preConditions onFail="WARN">
+            <or>
+                <tableExists tableName="user_roles"/>
+                <tableExists tableName="users"/>
+                <tableExists tableName="roles"/>
+            </or>
+        </preConditions>
+        
+        <!-- 删除外键约束 -->
+<!--        <dropAllForeignKeyConstraints baseTableName="user_roles" />-->
+        
+        <!-- 删除表 -->
+<!--        <dropTable tableName="user_roles" />-->
+<!--        <dropTable tableName="users" />-->
+<!--        <dropTable tableName="roles" />-->
+    </changeSet>
+
+</databaseChangeLog>
